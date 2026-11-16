@@ -2,6 +2,12 @@
 enum Config {
     /// Deluge SysEx prefix: F0 + Synthstrom manufacturer ID (00 21 7B) + device byte 01.
     static let sysexHeader: [UInt8] = [0xF0, 0x00, 0x21, 0x7B, 0x01]
+    /// Command byte after the header for display requests and replies.
+    static let displayCommand: UInt8 = 0x02
+    /// Reply ID for OLED framebuffer messages.
+    static let oledMessageID: UInt8 = 0x40
+    /// Delta messages address the framebuffer in blocks of this many bytes.
+    static let oledDeltaBlockBytes = 8
 
     static let oledWidth = 128
     static let oledHeight = 48
