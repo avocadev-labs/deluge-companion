@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Lint (warnings are errors)
+        run: swift format lint --strict --recursive Sources Tests Package.swift
+      - name: Build and test (warnings are errors)
+        run: ./build.sh --test
