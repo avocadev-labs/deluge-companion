@@ -2,6 +2,12 @@
 enum Config {
     /// Deluge SysEx prefix: F0 + Synthstrom manufacturer ID (00 21 7B) + device byte 01.
     static let sysexHeader: [UInt8] = [0xF0, 0x00, 0x21, 0x7B, 0x01]
+    /// CoreMIDI names the Deluge's ports "Deluge Port 1" to "Deluge Port 3".
+    static let delugePortNamePrefix = "Deluge"
+    static let pingRequest = sysexHeader + [0x00, 0x00, 0xF7]
+    static let pongReply = sysexHeader + [0x7F, 0x00, 0xF7]
+    /// How long to wait for a pong before calling the port silent.
+    static let pingTimeoutSeconds = 1.0
     /// Command byte after the header for display requests and replies.
     static let displayCommand: UInt8 = 0x02
     /// Reply ID for OLED framebuffer messages.
