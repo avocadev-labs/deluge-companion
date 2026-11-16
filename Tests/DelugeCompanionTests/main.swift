@@ -20,6 +20,7 @@ check(Config.sysexHeader.first == 0xF0, "SysEx header starts with F0")
 runSevenBitTests()
 runOledMessageTests()
 runUmpSysExTests()
+runMirrorSessionTests()
 
 if failures > 0 {
     print("\(failures) of \(checks) checks FAILED")

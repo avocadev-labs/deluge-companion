@@ -1,5 +1,3 @@
-import Foundation
-
 // Fixtures: `oled_full_raw`, `oled_full_rle` and `oled_delta_forced` were recorded from the
 // Deluge (fw 1.3.0, 2026-11-16) while its screen was animating, so they show different moments.
 // `oled_full_rle_same` and `oled_delta_part_same` were packed from the raw frame's image with the
@@ -40,16 +38,12 @@ func runOledMessageTests() {
     )
 }
 
-private func parse(_ fixture: String) -> OledUpdate? {
-    let path = "Tests/DelugeCompanionTests/Fixtures/\(fixture).syx"
-    guard let data = FileManager.default.contents(atPath: path) else {
-        check(false, "missing fixture \(path)")
-        return nil
-    }
+private func parse(_ name: String) -> OledUpdate? {
+    guard let message = fixture(name) else { return nil }
     do {
-        return try OledMessage.parse([UInt8](data))
+        return try OledMessage.parse(message)
     } catch {
-        check(false, "\(fixture) failed to parse: \(error)")
+        check(false, "\(name) failed to parse: \(error)")
         return nil
     }
 }

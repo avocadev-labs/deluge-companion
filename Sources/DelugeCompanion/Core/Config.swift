@@ -12,6 +12,11 @@ enum Config {
     static let displayCommand: UInt8 = 0x02
     /// Reply ID for OLED framebuffer messages.
     static let oledMessageID: UInt8 = 0x40
+    /// Starts the OLED delta stream with the whole screen as the first delta.
+    static let oledStreamForceRequest = sysexHeader + [displayCommand, 0x00, 0x03, 0xF7]
+    /// Renews the delta stream; the firmware stops sending 2 s after the last request.
+    static let oledStreamRequest = sysexHeader + [displayCommand, 0x00, 0x02, 0xF7]
+    static let oledKeepAliveSeconds = 1.0
     /// Delta messages address the framebuffer in blocks of this many bytes.
     static let oledDeltaBlockBytes = 8
 
