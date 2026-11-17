@@ -91,11 +91,14 @@ final class MidiTransport {
         }
     }
 
+    /// Reads each packet's words through its pointer: packets are variable-length and may hold
+    /// more than the 64 words of the `words` tuple, so copying the struct would drop the tail.
     private static func words(in list: UnsafePointer<MIDIEventList>) -> [[UInt32]] {
-        list.unsafeSequence().map { packet in
-            withUnsafeBytes(of: packet.pointee.words) {
-                Array($0.bindMemory(to: UInt32.self).prefix(Int(packet.pointee.wordCount)))
-            }
+        let wordsOffset = MemoryLayout<MIDIEventPacket>.offset(of: \MIDIEventPacket.words)!
+        return list.unsafeSequence().map { packet in
+            let start = UnsafeRawPointer(packet).advanced(by: wordsOffset).assumingMemoryBound(
+                to: UInt32.self)
+            return Array(UnsafeBufferPointer(start: start, count: Int(packet.pointee.wordCount)))
         }
     }
 
