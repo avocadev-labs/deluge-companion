@@ -17,6 +17,8 @@ enum MidiTransportError: Error, Equatable {
 final class MidiTransport {
     /// Called on the main queue with each complete SysEx message, framed `F0 … F7`.
     var onSysEx: (([UInt8]) -> Void)?
+    /// Called on the main queue when MIDI devices appear, disappear or change.
+    var onSetupChanged: (() -> Void)?
 
     private var client = MIDIClientRef()
     private var inputPort = MIDIPortRef()
@@ -27,7 +29,12 @@ final class MidiTransport {
     /// Creates the CoreMIDI client and ports.
     /// - Throws: `MidiTransportError.coreMIDI` when CoreMIDI refuses (e.g. no MIDI server).
     init() throws {
-        try check(MIDIClientCreateWithBlock("DelugeCompanion" as CFString, &client, nil))
+        try check(
+            MIDIClientCreateWithBlock("DelugeCompanion" as CFString, &client) { [weak self] notification in
+                guard notification.pointee.messageID == .msgSetupChanged else { return }
+                DispatchQueue.main.async { self?.onSetupChanged?() }
+            }
+        )
         try check(MIDIOutputPortCreate(client, "out" as CFString, &outputPort))
         try check(
             MIDIInputPortCreateWithProtocol(client, "in" as CFString, ._1_0, &inputPort) {
@@ -60,10 +67,16 @@ final class MidiTransport {
     /// Listens to a port's source and sends to its destination, replacing any earlier port.
     /// - Parameter port: one of `delugePorts()`.
     func connect(_ port: DelugePort) throws {
-        if let previous = connected { MIDIPortDisconnectSource(inputPort, previous.source) }
-        assembler = UmpSysEx.Assembler()
+        disconnect()
         try check(MIDIPortConnectSource(inputPort, port.source, nil))
         connected = port
+    }
+
+    /// Stops listening to the connected port; sending fails until the next `connect`.
+    func disconnect() {
+        if let previous = connected { MIDIPortDisconnectSource(inputPort, previous.source) }
+        connected = nil
+        assembler = UmpSysEx.Assembler()
     }
 
     /// Sends one SysEx message to the connected port.
