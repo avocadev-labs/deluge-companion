@@ -45,7 +45,9 @@ docs/PLAN.md  docs/DECISIONS.md
   `Package.swift` exists only so the folder opens in Xcode; `build.sh` ignores it.
 - `Core/` must not import AppKit or SwiftUI: the test runner links Core alone.
 - Tests: add `check(condition, "message")` calls in `Tests/DelugeCompanionTests/main.swift`
-  (XCTest needs Xcode).
+  (XCTest needs Xcode). SysEx fixtures live in `Tests/DelugeCompanionTests/Fixtures/*.syx`
+  (raw messages recorded from the Deluge or packed with the firmware's own `pack.c`); the
+  header comment in `OledMessageTests.swift` says which is which.
 - Protocol constants live in `Core/Config.swift`. Byte formats are defined by the firmware
   fork `~/github/DelugeFirmware` (`src/deluge/hid/hid_sysex.cpp`, `src/deluge/util/pack.c`);
   cite the file when porting a decoder.
