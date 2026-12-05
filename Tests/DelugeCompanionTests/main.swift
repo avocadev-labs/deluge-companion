@@ -22,6 +22,7 @@ runOledMessageTests()
 runUmpSysExTests()
 runMirrorSessionTests()
 runOledPixelsTests()
+runConnectionStateTests()
 
 if failures > 0 {
     print("\(failures) of \(checks) checks FAILED")

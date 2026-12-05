@@ -8,6 +8,8 @@ enum Config {
     static let pongReply = sysexHeader + [0x7F, 0x00, 0xF7]
     /// How long to wait for a pong before calling the port silent.
     static let pingTimeoutSeconds = 1.0
+    /// The status badge counts OLED updates over this window.
+    static let frameRateWindowSeconds = 1.0
     /// Command byte after the header for display requests and replies.
     static let displayCommand: UInt8 = 0x02
     /// Reply ID for OLED framebuffer messages.
