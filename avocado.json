@@ -1,0 +1,17 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dorefraim-dev/AvocadoSync/main/docs/avocado.schema.json",
+  "id": "deluge-companion",
+  "name": "Deluge Companion",
+  "type": "application",
+  "summary": "Synthstrom Deluge companion.",
+  "bundleIdentifier": "com.dor.delugecompanion",
+  "repository": "dorefraim-dev/deluge-companion",
+  "platforms": ["macOS"],
+  "minimumMacOS": "14.0",
+  "architectures": ["arm64"],
+  "tags": ["HARDWARE COMPANION", "MIDI"],
+  "components": [
+    { "kind": "app", "path": "Deluge Companion.app", "destination": "/Applications" }
+  ],
+  "build": { "command": "./build.sh", "products": ["build/Deluge Companion.app"] }
+}
