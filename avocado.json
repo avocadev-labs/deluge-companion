@@ -5,7 +5,7 @@
   "type": "application",
   "summary": "Synthstrom Deluge companion.",
   "bundleIdentifier": "com.dor.delugecompanion",
-  "repository": "dorefraim-dev/deluge-companion",
+  "repository": "avocadev-labs/deluge-companion",
   "platforms": ["macOS"],
   "minimumMacOS": "14.0",
   "architectures": ["arm64"],
